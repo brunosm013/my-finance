@@ -15,3 +15,17 @@ Para relatar um problema, informe a versão do Android, os passos para reproduzi
 Use um emulador separado com dados inventados. Revise a imagem inteira, incluindo barra de status, teclado, notificações e nomes de contas. Remova informações pessoais dos logs e não envie backups, extratos, arquivos de ambiente ou chaves de assinatura.
 
 Se tiver o Gitleaks instalado, use `gitleaks git --redact .` para verificar o histórico. A varredura automática não substitui a revisão das imagens.
+
+## Antes do push
+
+Instale Python 3 e Gitleaks 8.30 ou superior. Revise o arquivo `.githooks/pre-push` e ative a verificação neste clone.
+
+```sh
+git config --local core.hooksPath .githooks
+python3 scripts/privacy.py HEAD
+gitleaks git --redact --log-opts=HEAD .
+```
+
+Se já usa outros hooks, integre as verificações ao hook existente. Para incluir identificadores locais na verificação, crie `.git/privacy-private` com um termo específico por linha. Esse arquivo pertence somente ao seu clone. Nunca coloque os termos privados em arquivos rastreados.
+
+O hook verifica o histórico antes do envio. A verificação remota ocorre depois que os commits chegam ao GitHub. Em caso de alerta, retire os dados dos commits locais afetados antes de tentar novamente. Consulte [SECURITY.md](SECURITY.md) se já houve exposição.

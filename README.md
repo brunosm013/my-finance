@@ -9,6 +9,10 @@
 
 # My Finance
 
+[![Android CI](https://github.com/brunosm013/my-finance/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunosm013/my-finance/actions/workflows/ci.yml)
+[![Security](https://github.com/brunosm013/my-finance/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/brunosm013/my-finance/actions/workflows/security.yml)
+[![Privacy Guard](https://github.com/brunosm013/my-finance/actions/workflows/privacy.yml/badge.svg?branch=main)](https://github.com/brunosm013/my-finance/actions/workflows/privacy.yml)
+
 Quanto sobra este mês? E se você guardar R$ 500 por mês durante um ano? O My Finance organiza seus lançamentos em reais e projeta o saldo disponível, a reserva e o patrimônio mês a mês. Funciona sem cadastro e sem conexão bancária.
 
 <p align="center">
@@ -66,6 +70,8 @@ No Windows, use `gradlew.bat`. A APK fica em `app/build/outputs/apk/debug/app-de
 | [Testes](app/src/test/java/com/example) | Verificações locais, incluindo máscara em reais e ícones |
 
 ## Privacidade
+
+[Relatar uma vulnerabilidade em privado](SECURITY.md)
 
 Os lançamentos ficam em uma base SQLite local gerenciada pelo Room. O app permite o backup do Android, sujeito às configurações do aparelho. As capturas de demonstração são independentes da base de quem usa o aplicativo.
 
