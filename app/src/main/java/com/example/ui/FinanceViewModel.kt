@@ -587,7 +587,7 @@ class FinanceViewModel(application: Application) : AndroidViewModel(application)
       }
     }
 
-    private fun buildProjections(
+    internal fun buildProjections(
       startMonthKey: String,
       horizonCount: Int,
       allTransactions: List<TransactionEntity>,
